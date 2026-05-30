@@ -33,14 +33,16 @@ Carry_fnc_SurfacePos=compile preprocessFile"Carry\Scripts\Carry\SurfacePos.sqf";
 Carry_fnc_Carry=compile preprocessFile"Carry\Scripts\Carry\Carry.sqf";
 Carry_fnc_CarryHeight=compile preprocessFile"Carry\Scripts\Carry\Height.sqf";
 Carry_fnc_Rotate=compile preprocessFile"Carry\Scripts\Carry\Rotate.sqf";
-
+Carry_fnc_PushPull=compile preprocessFile"Carry\Scripts\Carry\PushPull.sqf";
 
 // Control Settings
-["Carry","carryKey",["Pick up/drop","Pick up/drop"],"",{[]spawn Carry_fnc_Carry},[carryKey,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
-["Carry","carryKeyUp",["Carry higher","Carry higher"],"",{["UP"]spawn Carry_fnc_CarryHeight},[DIK_UP,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
-["Carry","carryKeyDown",["Carry lower","Carry lower"],"",{["DOWN"]spawn Carry_fnc_CarryHeight},[DIK_DOWN,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
-["Carry","carryKeyLeft",["Rotate left","Rotate left"],"",{["LEFT"]spawn Carry_fnc_Rotate},[DIK_LEFT,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
-["Carry","carryKeyRight",["Rotate right","Rotate right"],"",{["RIGHT"]spawn Carry_fnc_Rotate},[DIK_RIGHT,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
+["Carry","carryKey",["Pick Up/Drop","Pick Up/Drop"],"",{[]spawn Carry_fnc_Carry},[carryKey,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
+["Carry","carryKeyUp",["Carry Higher","Carry Higher"],"",{["UP"]spawn Carry_fnc_CarryHeight},[DIK_UP,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
+["Carry","carryKeyDown",["Carry Lower","Carry Lower"],"",{["DOWN"]spawn Carry_fnc_CarryHeight},[DIK_DOWN,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
+["Carry","carryKeyLeft",["Rotate Left","Rotate Left"],"",{["LEFT"]spawn Carry_fnc_Rotate},[DIK_LEFT,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
+["Carry","carryKeyRight",["Rotate Right","Rotate Right"],"",{["RIGHT"]spawn Carry_fnc_Rotate},[DIK_RIGHT,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
+["Carry","carryKeyForward",["Move Away","Move Away"],"",{["FORWARD"]spawn Carry_fnc_PushPull},[DIK_PRIOR,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
+["Carry","carryKeyBackward",["Move Closer","Move Closer"],"",{["BACKWARD"]spawn Carry_fnc_PushPull},[DIK_NEXT,[TRUE,false,false]],false,0,false]call cba_fnc_addKeybind;
 
 // CBA Settings
 ["carryChat", "CHECKBOX", "Show systemChat Messages", "Carry", TRUE, FALSE, { params["_value"]; carryChat=_value; } ]call CBA_fnc_addSetting;
@@ -49,6 +51,8 @@ Carry_fnc_Rotate=compile preprocessFile"Carry\Scripts\Carry\Rotate.sqf";
 ["carryEngineerOnly", "CHECKBOX", "Enable Attachment Engineer Only", "Carry", FALSE, FALSE, {params["_value"]; carryEngineerOnly=_value;} ]call CBA_fnc_addSetting;
 ["carryWhitelist", "EDITBOX", "Whitelisted Classnames (Negates Blacklist).", "Carry", carryWhitelist, FALSE, {params["_value"]; carryWhitelist=_value;} ]call CBA_fnc_addSetting;
 ["carryBlacklist", "EDITBOX", "Blacklisted Classnames", "Carry", carryBlacklist, FALSE, {params["_value"]; carryBlacklist=_value;} ]call CBA_fnc_addSetting;
+
+
 
 //Missionmaker Variables
 

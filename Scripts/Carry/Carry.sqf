@@ -10,6 +10,7 @@ if (isNil {player getVariable ["zade_boc_chestpack",nil]})then {
 };
 
 carryHeight=1;
+carryHoldDistance=1.5;
 // Drop
 private _object=objNull;
 private _blackList=[carryBlacklist,""] call Carry_fnc_GetList;
@@ -124,10 +125,11 @@ if (([_type,["LandVehicle","Air","Ship"],[]]call Carry_fnc_IsKindOf)AND!(_object
 	systemChat "No object";
 };
 
+private _skipCheckVar = _object getVariable ["carry_skip_checks", FALSE];
 private _mass=getMass _object;
-if(_mass>carryWeightLimit)exitWith{
-	if!(carryChat)exitWith{};
-	systemChat format["%1 is too heavy  (%2/%3)",_displayName,_mass,carryWeightLimit];
+if((_mass > carryWeightLimit) && !_skipCheckVar) exitWith {
+	if!(carryChat) exitWith {};
+	systemChat format ["%1 is too heavy  (%2/%3)", _displayName, _mass, carryWeightLimit];
 };
 
 if !((_object in(allMissionObjects "all"))) exitWith {
@@ -145,9 +147,8 @@ if (carryDebug)then{
 	systemChat format["%1:     PhysX mass: %2    Simple object: %3",_displayName,_mass,isSimpleObject _object];
 };
 
-
-_whitelisted = _object getVariable ["carry_whitelist", FALSE];
-if ([_type,_blacklist,_whiteList] call Carry_fnc_IsKindOf && !_whitelisted)exitWith{
+private _whitelistedVar = _object getVariable ["carry_whitelist", FALSE];
+if ([_type,_blacklist,_whiteList] call Carry_fnc_IsKindOf && !_whitelistedVar)exitWith{
 	if!(carryChat)exitWith{};
 	if(_displayName=="")exitWith{};
 	systemChat format["Can not pick up %1",_displayName];
@@ -160,7 +161,7 @@ if !((currentWeapon player)=="")then{
 if!(isNull attachedTo _object)then{detach _object};
 
 
-private _distance=1.5;
+private _distance = carryHoldDistance;
 if(_object isKindOf "Grenade")then{_distance=.9;carryHeight=1.3};
 if(_object isKindOf "WeaponHolder")then{_distance=.7;carryHeight=1.8};
 if(_object isKindOf "WeaponHolderSimulated")then{_distance=.7;carryHeight=1.8};
